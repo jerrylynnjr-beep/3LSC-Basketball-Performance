@@ -1,1 +1,127 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>3LSC Baller UniverseCity</title><style> *{box-sizing:border-box}body{margin:0;background:#090b10;color:#fff;font:17px/1.6 system-ui}main,header,footer{max-width:1100px;margin:auto;padding:24px}header{font-weight:900;font-size:24px}b,em{color:#ffc328;font-style:normal}h1{font-size:clamp(38px,7vw,76px);line-height:1.05}section{padding:30px 0}nav{display:flex;gap:16px;flex-wrap:wrap}a{color:#ffc328}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}article,fieldset{background:#171b24;border:1px solid #353a44;border-radius:14px;padding:22px;margin:10px 0}button{background:#ffc328;color:#111;border:0;border-radius:8px;padding:12px 20px;font:inherit;font-weight:bold;cursor:pointer}label{display:block;margin:8px 0}p{color:#d2d5db}</style></head><body><header><b>3</b>LSC — Baller Universe<b>City</b><nav><a href="#levels">Levels</a><a href="#campus">Campus</a><a href="#lesson">BU100</a></nav></header><main><section><h1>Don't just play.<br><em>Master the game.</em></h1><p>Basketball education, skills and decision-making.</p><a href="#lesson">Try the first lesson →</a></section><section id="levels"><h2>Three levels of development</h2><div class="grid"><article><b>L1</b><h3>Fundamentals</h3>Build reliable skills.</article><article><b>L2</b><h3>Under Pressure</h3>Apply skills against defenders and time constraints.</article><article><b>L3</b><h3>Nano Thinking</h3>Read, anticipate and execute.</article></div></section><section id="campus"><h2>Digital campus</h2><div class="grid"><article><a href="#lesson">LEARN</a><p>BU100 pilot lesson</p></article><article><a href="#quiz">TEST</a><p>Knowledge assessment</p></article><article>TRAIN<p>Practice plans — planned</p></article><article>ANALYZE<p>Video review — planned</p></article><article>IMPROVE<p>Progress tracking — planned</p></article><article>WIN<p>Team execution — planned</p></article></div></section><section id="lesson"><h2>BU100 — Passing and basketball IQ</h2><p>Scan defenders and teammates before passing. Use a chest pass in a clear lane or a bounce pass when a clear low lane is available. After passing, move to support the next play.</p><form id="quiz"><fieldset><legend>1. What should you do before passing?</legend><label><input required type="radio" name="q1" value="1"> Scan the floor</label><label><input type="radio" name="q1" value="0"> Look away</label></fieldset><fieldset><legend>2. A defender's hands are high and a low lane is clear. Which pass may work?</legend><label><input required type="radio" name="q2" value="0"> Pass into their hands</label><label><input type="radio" name="q2" value="1"> Bounce pass</label></fieldset><fieldset><legend>3. What should you do after passing?</legend><label><input required type="radio" name="q3" value="1"> Move to support the play</label><label><input type="radio" name="q3" value="0"> Stop moving</label></fieldset><button>Check answers</button><p id="score" role="status"></p></form></section></main><footer>Educational prototype. No accounts, payments or player data collected. Not an accredited educational institution.</footer><script>document.querySelector('form').addEventListener('submit',e=>{e.preventDefault();let n=[...new FormData(e.target).values()].reduce((a,b)=>a+Number(b),0);document.querySelector('#score').textContent='Score: '+n+'/3. '+(n===3?'Ready to practice!':'Review the lesson and try again.');});</script></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Build basketball skills and decision-making through the 3LSC Baller UniverseCity digital campus.">
+  <title>3LSC Baller UniverseCity</title>
+  <style>
+    :root { color-scheme: dark; --bg: #101013; --panel: #1b1b20; --line: #38383e; --gold: #ffc328; --text: #faf7ef; --muted: #cbc7bf; }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--bg); color: var(--text); font: 1rem/1.65 system-ui, sans-serif; }
+    a { color: var(--gold); text-underline-offset: .25em; }
+    a:focus-visible, input:focus-visible, button:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
+    p { color: var(--muted); }
+    .wrap { width: min(1120px, calc(100% - 2rem)); margin-inline: auto; }
+    header { border-bottom: 1px solid var(--line); }
+    .header-inner, nav, .actions { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem 1.5rem; }
+    .header-inner { justify-content: space-between; padding-block: 1rem; }
+    .brand, nav a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; font-weight: 750; }
+    .brand { color: var(--text); gap: .65rem; }
+    .brand-mark { background: var(--gold); color: var(--bg); padding: .2rem .5rem; font-weight: 900; }
+    .hero { background: radial-gradient(ellipse at 90% 25%, #493414, transparent 65%); border-bottom: 1px solid var(--line); }
+    .hero .wrap { padding-block: clamp(3.5rem, 10vw, 8rem); }
+    .hero p, .intro { max-width: 60ch; }
+    h1, h2, h3 { line-height: 1.15; margin: 0 0 .7rem; }
+    h1 { font-size: clamp(2.7rem, 8vw, 6.4rem); letter-spacing: -.06em; }
+    h2 { font-size: clamp(1.8rem, 5vw, 3rem); letter-spacing: -.035em; }
+    h3 { font-size: 1.2rem; }
+    em { color: var(--gold); font-style: normal; }
+    .eyebrow { color: var(--gold); font-size: .85rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    section.wrap { padding-block: clamp(2.25rem, 6vw, 4.5rem); border-bottom: 1px solid var(--line); }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 1rem; }
+    article, fieldset { background: var(--panel); border: 1px solid var(--line); border-radius: .85rem; padding: 1.3rem; min-inline-size: 0; }
+    article p:last-child { margin-bottom: 0; }
+    .campus-card { display: block; height: 100%; padding: 1.25rem; border: 1px solid var(--line); border-radius: .85rem; background: var(--panel); text-decoration: none; }
+    .campus-card:hover { border-color: var(--gold); }
+    .campus-card p { margin: .4rem 0 0; }
+    .campus-card strong { font-size: 1.25rem; }
+    .button, button { display: inline-flex; align-items: center; min-height: 44px; background: var(--gold); color: #111; border: 0; border-radius: .4rem; padding: .65rem 1rem; font: inherit; font-weight: 800; text-decoration: none; cursor: pointer; }
+    .actions { margin-top: 1.5rem; }
+    fieldset { margin: 0; }
+    legend { padding-inline: .25rem; font-weight: 700; }
+    label { display: flex; align-items: center; gap: .5rem; min-height: 44px; cursor: pointer; }
+    input { accent-color: var(--gold); }
+    #score { color: var(--text); margin: 0; }
+    .metric { padding-top: .8rem; border-top: 1px solid var(--line); }
+    footer { padding-block: 1.5rem; font-size: .875rem; }
+  </style>
+</head>
+<body>
+  <header id="top">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top"><span class="brand-mark">3LSC</span> Baller UniverseCity</a>
+      <nav aria-label="Main navigation">
+        <a href="#levels">Levels</a><a href="#campus">Campus</a><a href="#lesson">BU100</a><a href="#train">Train</a>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap">
+        <h1 id="hero-title">Don’t just play.<br><em>Master the game.</em></h1>
+        <p>Learn to read the floor, make better decisions, and take those skills into your next practice.</p>
+        <div class="actions"><a class="button" href="#lesson">Try the first lesson</a><a href="#campus">Explore the campus</a></div>
+      </div>
+    </section>
+    <section class="wrap" id="levels">
+      <h2>Three levels of development</h2>
+      <div class="grid">
+        <article><p class="eyebrow">Level 1</p><h3>Fundamentals</h3><p>Practice balanced footwork, accurate passes, and movement after the pass.</p></article>
+        <article><p class="eyebrow">Level 2</p><h3>Under Pressure</h3><p>Choose and execute a pass with a defender closing the lane.</p></article>
+        <article><p class="eyebrow">Level 3</p><h3>Nano Thinking</h3><p>Read the defender and anticipate your teammate’s next move before committing.</p></article>
+      </div>
+    </section>
+    <section class="wrap" id="campus">
+      <h2>Digital campus</h2>
+      <p class="intro">Start with BU100. Learn the reads, check your understanding, then practice them on court.</p>
+      <div class="grid">
+        <a class="campus-card" href="#lesson"><strong>Learn</strong><p>Read the floor before, during, and after the pass.</p></a>
+        <a class="campus-card" href="#quiz"><strong>Test</strong><p>Make three passing decisions and check your score.</p></a>
+        <a class="campus-card" href="#train"><strong>Train</strong><p>Run three drills and establish your starting scores.</p></a>
+      </div>
+      <p>Planned campus modules include Analyze for video review, Improve for progress tracking, and Win for team execution.</p>
+    </section>
+    <section class="wrap" id="lesson">
+      <h2>BU100 — Passing and basketball IQ</h2>
+      <div class="grid">
+        <article><h3>Before the pass</h3><p>Scan the floor. Locate your teammate, the on-ball defender, and any help defender who can step into the lane.</p></article>
+        <article><h3>Choose the pass</h3><p>Use a chest pass when the direct lane is clear. Use a bounce pass if the defender’s hands are high and the low lane is open. If neither lane is clear, pivot and protect the ball.</p></article>
+        <article><h3>After the pass</h3><p>Move to create another passing angle. Give your teammate room to attack or move into space for a return pass.</p></article>
+      </div>
+      <div class="actions"><a href="#quiz">Take the quiz</a><a href="#train">Go to the workout</a></div>
+    </section>
+    <section class="wrap" aria-label="BU100 quiz">
+      <form id="quiz" aria-labelledby="quiz-title"><h3 id="quiz-title">Check your basketball IQ</h3>
+        <div class="grid"><fieldset><legend>1. What should you do before passing?</legend><label><input required type="radio" name="q1" value="1"> Scan the floor</label><label><input type="radio" name="q1" value="0"> Look away</label></fieldset>
+        <fieldset><legend>2. A defender's hands are high and a low lane is clear. Which pass may work?</legend><label><input required type="radio" name="q2" value="0"> Pass into their hands</label><label><input type="radio" name="q2" value="1"> Bounce pass</label></fieldset>
+        <fieldset><legend>3. What should you do after passing?</legend><label><input required type="radio" name="q3" value="1"> Move to support the play</label><label><input type="radio" name="q3" value="0"> Stop moving</label></fieldset></div><div class="actions"><button type="submit">Check answers</button><p id="score" role="status"></p></div></form>
+    </section>
+    <section class="wrap" id="train">
+      <h2>BU100 on-court workout</h2>
+      <p class="intro">Bring one ball and a partner. Add a third player as the defender for Levels 2 and 3. Rotate roles after each set and record each player’s baseline on paper.</p>
+      <div class="grid">
+        <article><p class="eyebrow">Level 1 · Fundamentals</p><h3>Scan, pass, relocate</h3><p>Face a partner and make 10 chest passes and 10 bounce passes. Scan before every pass and take one step to create a fresh passing angle afterward.</p><p class="metric"><strong>Score:</strong> Catchable passes out of 20.</p></article>
+        <article><p class="eyebrow">Level 2 · Under Pressure</p><h3>Read the closeout</h3><p>Run 10 reps with a defender closing out. Pass through the open lane. If both lanes close, pivot and protect the ball. Reset after each decision.</p><p class="metric"><strong>Score:</strong> Correct decisions out of 10.</p></article>
+        <article><p class="eyebrow">Level 3 · Nano Thinking</p><h3>Create a 2-on-1 advantage</h3><p>Run 10 half-court reps. Read the defender and your teammate’s cut, then pass, hold briefly, or drive. After a pass, move to stay available.</p><p class="metric"><strong>Score:</strong> Reps that create a clear driving lane or an uncontested shot, out of 10.</p></article>
+      </div>
+      <div class="actions"><a href="#lesson">Review BU100</a><a href="#top">Back to top</a></div>
+    </section>
+  </main>
+  <footer class="wrap">
+    <p>3LSC Baller UniverseCity · Educational prototype. Practice scores stay on paper. This site collects no player data and has no accounts or payments.</p>
+  </footer>
+  <script>
+    const quiz = document.querySelector('#quiz');
+    const score = document.querySelector('#score');
+    quiz.addEventListener('change', () => { score.textContent = ''; });
+    quiz.addEventListener('submit', (event) => {
+      event.preventDefault();
+      const answers = new FormData(quiz);
+      const correct = ['q1', 'q2', 'q3'].filter((question) => answers.get(question) === '1').length;
+      const feedback = correct === 3 ? 'Ready to practice!' : 'Review the lesson and try again.';
+      score.textContent = 'Score: ' + correct + '/3. ' + feedback;
+    });
+  </script>
+</body>
+</html>
