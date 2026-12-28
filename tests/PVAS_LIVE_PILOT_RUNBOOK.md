@@ -19,5 +19,15 @@ After account creation, the operator verifies the three exact auth IDs and inser
 ## Automated portal privacy regression
 Run `node --test tests/pvas_portal_privacy.test.cjs` from the repository root. Four dependency-free tests cover sign-out cleanup, failed refresh isolation, successful player refresh and stale-response rejection after sign-out. These are simulated DOM/network-state tests, not proof of browser login or video transfer.
 
+## Repeatable live API acceptance (Node 20+)
+The repository contains a silent two-second synthetic test pattern at `tests/fixtures/synthetic-baseline.mp4` (28,330 bytes). No athlete footage, audio, private information, or external media is included.
+
+- `node tests/pvas_live_acceptance.mjs --dry-run` checks the fixture locally without credentials or network calls.
+- `node --test tests/pvas_live_acceptance_mock.test.cjs` tests the harness against a fictional in-process API, not live services.
+- Supply `PVAS_PUBLISHABLE_KEY` and, through a secure local environment, `PVAS_PLAYER1_EMAIL`, `PVAS_PLAYER1_PASSWORD`, `PVAS_PLAYER2_EMAIL`, `PVAS_PLAYER2_PASSWORD`, `PVAS_COACH_EMAIL`, and `PVAS_COACH_PASSWORD`. Never paste passwords in chat, commit them, or use a service-role key. Use only the reserved fictional PVAS addresses. The harness is locked to the approved project.
+- `node tests/pvas_live_acceptance.mjs --check-auth` runs read-only live password authentication, identity, coach assignment, and published-module checks, then logs out the test sessions.
+- After the read-only check passes, `node tests/pvas_live_acceptance.mjs --execute` performs live API upload, authenticated byte-for-byte download verification, cross-player/anonymous denial, training logs, all three coach observations, baseline/reassessment, and development plan. It requires empty fixture records and prints the generated synthetic run ID and exact object path for administrator cleanup. This intentionally writes synthetic test records; never run again until cleanup is verified.
+- This is API acceptance, not proof that the actual browser UI renders correctly or video playback works. Complete browser checks separately.
+
 ## Release gate
 Both the database regression and actual browser/Storage checks must pass. Keep preview/development configuration only; no production registration, minors, real player footage, or proprietary scoring until consent, retention, and access control workflows are reviewed. No payment services or paid subscriptions.
