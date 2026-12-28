@@ -309,6 +309,256 @@ export const MODULES=[
         "feedback": "Early scanning helps prepare a useful next action."
       }
     ]
+  },
+  {
+    "id": "PG",
+    "position": "PG",
+    "title": "Point guard — lead the offense",
+    "skill": "Point guard",
+    "duration": 20,
+    "summary": "Control tempo, organize spacing and recognize the first and second passing windows.",
+    "drills": [
+      {
+        "title": "Change pace and deliver",
+        "instructions": "Use two cones and a partner. Walk through a change of pace, stop balanced, scan and deliver a catchable pass. Repeat from each side.",
+        "metric": "Balanced stops and catchable passes",
+        "max": 10
+      },
+      {
+        "title": "Read the ball screen",
+        "instructions": "Use a stationary cone as a screen and a coach pointing to a simulated coverage. Choose the open lane, pass or reset at controlled speed; avoid contact.",
+        "metric": "Correct coverage reads",
+        "max": 10
+      },
+      {
+        "title": "Anticipate the next advantage",
+        "instructions": "In ten slow 3-on-2 scenarios, identify the help defender before the first pass and name a backup option. Reset and review each decision.",
+        "metric": "Useful anticipatory reads",
+        "max": 10
+      }
+    ],
+    "quiz": [
+      {
+        "q": "A help defender takes away your driving lane. What is the best response?",
+        "choices": [
+          "Force the drive",
+          "Find the open teammate or reset",
+          "Stop scanning"
+        ],
+        "correct": 1,
+        "feedback": "Keep possession and exploit the space help defense leaves."
+      },
+      {
+        "q": "What should a point guard communicate before the play develops?",
+        "choices": [
+          "Spacing and the next action",
+          "Only the score",
+          "Nothing"
+        ],
+        "correct": 0,
+        "feedback": "Clear early communication helps teammates coordinate."
+      }
+    ]
+  },
+  {
+    "id": "SG",
+    "position": "SG",
+    "title": "Shooting guard — create a clean look",
+    "skill": "Shooting guard",
+    "duration": 20,
+    "summary": "Prepare feet and hands, move into passing windows, and distinguish an open shot from a better next pass.",
+    "drills": [
+      {
+        "title": "Catch-ready footwork",
+        "instructions": "Mark two comfortable shooting spots. Move to each spot, receive a partner pass and finish with balanced form at a coach-selected distance.",
+        "metric": "Balanced catch-and-shoot attempts",
+        "max": 10
+      },
+      {
+        "title": "Shot, drive or pass",
+        "instructions": "A coach signals open space, a controlled closeout or a covered lane as the pass arrives. Choose a safe shot, one controlled dribble or a pass.",
+        "metric": "Correct response to cue",
+        "max": 10
+      },
+      {
+        "title": "Relocate after the pass",
+        "instructions": "Walk through ten possessions with two teammates and one passive defender. Move to an open passing window without crowding the ball, then name the next option.",
+        "metric": "Useful relocations",
+        "max": 10
+      }
+    ],
+    "quiz": [
+      {
+        "q": "What creates a stronger catch-and-shoot opportunity?",
+        "choices": [
+          "Moving into an open window with balanced feet",
+          "Standing behind a defender",
+          "Rushing every shot"
+        ],
+        "correct": 0,
+        "feedback": "Preparation and spacing support a controlled shot."
+      },
+      {
+        "q": "A teammate has a clearly better shot. What should you do?",
+        "choices": [
+          "Shoot anyway",
+          "Dribble into traffic",
+          "Make the extra pass"
+        ],
+        "correct": 2,
+        "feedback": "Recognize the best team opportunity."
+      }
+    ]
+  },
+  {
+    "id": "SF",
+    "position": "SF",
+    "title": "Small forward — connect both ends",
+    "skill": "Small forward",
+    "duration": 20,
+    "summary": "Read transition spacing, attack safe gaps and connect perimeter offense with team defense.",
+    "drills": [
+      {
+        "title": "Wing spacing and cut",
+        "instructions": "Place cones at the wing and corner. Receive a cue to hold, cut or replace. Move at controlled speed and show a clear passing target.",
+        "metric": "Correct spacing routes",
+        "max": 10
+      },
+      {
+        "title": "Read a controlled closeout",
+        "instructions": "A partner walks toward you with hands visible, stopping at a safe distance. Use a coach cue to choose a shot, open-side drive or pass.",
+        "metric": "Correct closeout decisions",
+        "max": 10
+      },
+      {
+        "title": "Transition advantage or reset",
+        "instructions": "Walk through ten transition pictures with teammates. Identify numbers and open space, then choose attack, advance pass or organized reset.",
+        "metric": "Correct transition decisions",
+        "max": 10
+      }
+    ],
+    "quiz": [
+      {
+        "q": "When a teammate drives toward your wing, what should you consider?",
+        "choices": [
+          "Crowding the driving lane",
+          "Relocating to preserve spacing",
+          "Following the ball closely"
+        ],
+        "correct": 1,
+        "feedback": "Useful relocation preserves a passing option and the driving lane."
+      },
+      {
+        "q": "When transition lacks a clear advantage, what is useful?",
+        "choices": [
+          "Force a contested shot",
+          "Ignore teammates",
+          "Organize the half-court offense"
+        ],
+        "correct": 2,
+        "feedback": "A controlled reset protects possession."
+      }
+    ]
+  },
+  {
+    "id": "PF",
+    "position": "PF",
+    "title": "Power forward — create space and possessions",
+    "skill": "Power forward",
+    "duration": 20,
+    "summary": "Build rebounding readiness, legal screen positioning and quick decisions from the short roll.",
+    "drills": [
+      {
+        "title": "Rebound positioning and outlet",
+        "instructions": "Use a coach toss and floor markers without contact. Establish a balanced stance, secure the ball with two hands and make a controlled outlet pass.",
+        "metric": "Secure rebounds with accurate outlets",
+        "max": 10
+      },
+      {
+        "title": "Screen and release walkthrough",
+        "instructions": "Place cones for a legal stationary screen. Practice setting feet without contact, then release into an open space on a coach cue.",
+        "metric": "Controlled screen-and-release sequences",
+        "max": 10
+      },
+      {
+        "title": "Short-roll decisions",
+        "instructions": "In ten no-contact walkthroughs, receive a pass near the lane and read a coach's help cue. Choose a controlled finish, extra pass or reset.",
+        "metric": "Correct short-roll reads",
+        "max": 10
+      }
+    ],
+    "quiz": [
+      {
+        "q": "What makes screening practice safe and useful?",
+        "choices": [
+          "Moving into the defender",
+          "Stable legal positioning and communication",
+          "Pushing a teammate"
+        ],
+        "correct": 1,
+        "feedback": "A stationary, controlled screen builds good habits without contact."
+      },
+      {
+        "q": "After securing a rebound, what comes next?",
+        "choices": [
+          "Protect the ball and find a safe outlet",
+          "Throw it blindly",
+          "Keep dribbling in traffic"
+        ],
+        "correct": 0,
+        "feedback": "Secure possession before starting the next action."
+      }
+    ]
+  },
+  {
+    "id": "C",
+    "position": "C",
+    "title": "Center — anchor the paint",
+    "skill": "Center",
+    "duration": 20,
+    "summary": "Use balanced post footwork, safe interior positioning, rebounding and defensive communication.",
+    "drills": [
+      {
+        "title": "Post pivot and finish",
+        "instructions": "Use floor markers, no defender and a coach-selected distance. Receive a pass, select a pivot foot and finish with balanced footwork on alternating sides.",
+        "metric": "Legal balanced footwork sequences",
+        "max": 10
+      },
+      {
+        "title": "Help and recover",
+        "instructions": "Use cones to mark the lane and your assignment. Respond to a coach pointing to help or recover. Move without jumping into another player.",
+        "metric": "Correct help-and-recover routes",
+        "max": 10
+      },
+      {
+        "title": "Paint decision walkthrough",
+        "instructions": "With a passive helper and two teammates, read ten interior catches. Choose a controlled finish, kick-out or reset based on space; communicate the decision.",
+        "metric": "Correct interior reads",
+        "max": 10
+      }
+    ],
+    "quiz": [
+      {
+        "q": "When a second defender closes the paint, what is a useful option?",
+        "choices": [
+          "Force a finish into traffic",
+          "Find an open teammate or reset",
+          "Hold the ball without scanning"
+        ],
+        "correct": 1,
+        "feedback": "Interior pressure can create an open perimeter option."
+      },
+      {
+        "q": "What helps you protect the paint without unnecessary contact?",
+        "choices": [
+          "Good position, communication and controlled movement",
+          "Chasing every block",
+          "Jumping into the shooter"
+        ],
+        "correct": 0,
+        "feedback": "Position and communication support safe team defense."
+      }
+    ]
   }
 ];
 export function validScore(value,max){return (typeof value==='number'||(typeof value==='string'&&value.trim()!==''))&&Number.isInteger(Number(value))&&Number(value)>=0&&Number(value)<=max;}

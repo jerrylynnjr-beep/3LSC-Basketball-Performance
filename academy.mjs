@@ -1,10 +1,11 @@
 import {MODULES,LEVELS,compareScores,gradeQuiz} from './academy-data.mjs';
 const $=id=>document.getElementById(id);
-let current=0,level=0,pairs=new Map(),quizzes=new Map();
+let current=0,level=0,track='all',pairs=new Map(),quizzes=new Map();
 const key=(i,l)=>MODULES[i].id+':'+l;
 const el=(tag,text,cls)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;if(cls)n.className=cls;return n};
+const visible=m=>track==='all'||(track==='positions'?Boolean(m.position):!m.position);
 function updateNav(){
- $('moduleList').replaceChildren(...MODULES.map((m,i)=>{const b=el('button',undefined,'module-button');b.type='button';b.setAttribute('aria-pressed',String(i===current));b.append(el('span',m.id+' · '+m.skill),el('strong',m.title));b.addEventListener('click',()=>{current=i;level=0;renderLesson()});return b}));
+ $('moduleList').replaceChildren(...MODULES.flatMap((m,i)=>{if(!visible(m))return [];const b=el('button',undefined,'module-button');b.type='button';b.setAttribute('aria-pressed',String(i===current));b.append(el('span',m.id+' · '+m.skill),el('strong',m.title));b.addEventListener('click',()=>{current=i;level=0;renderLesson()});return b}));
  $('levelList').replaceChildren(...LEVELS.map((name,i)=>{const b=el('button','L'+(i+1)+' · '+name,'level-button');b.type='button';b.setAttribute('aria-pressed',String(i===level));b.addEventListener('click',()=>{level=i;updateNav();renderDrill()});return b}));
 }
 function renderLesson(){
@@ -54,7 +55,8 @@ function renderProgress(){
 }
 $('demo').addEventListener('click',()=>{
  if(pairs.size&&!window.confirm('Replace all current session comparisons with fictional example data?'))return;
- pairs.clear();for(const [i,l,a,b] of [[0,0,12,17],[0,1,5,8],[1,0,14,18],[2,0,10,16],[5,2,4,7]]){const max=MODULES[i].drills[l].max;pairs.set(key(i,l),{...compareScores(a,b,max),module:i,level:l,example:true})}renderDrill();renderProgress();
+ pairs.clear();for(const [i,l,a,b] of [[0,0,12,17],[0,1,5,8],[1,0,14,18],[2,0,10,16],[5,2,4,7],[6,0,5,8],[7,1,4,7],[8,2,6,9],[9,0,5,8],[10,2,4,8]]){const max=MODULES[i].drills[l].max;pairs.set(key(i,l),{...compareScores(a,b,max),module:i,level:l,example:true})}renderDrill();renderProgress();
 });
 $('clear').addEventListener('click',()=>{if((pairs.size||quizzes.size)&&!window.confirm('Clear all example and practice comparisons and quiz results for this session?'))return;pairs.clear();quizzes.clear();renderLesson();renderProgress()});
+$('trackFilter').addEventListener('change',event=>{track=event.currentTarget.value;if(!['all','core','positions'].includes(track))track='all';if(!visible(MODULES[current])){current=MODULES.findIndex(visible);level=0}renderLesson()});
 renderLesson();renderProgress();
