@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>3LSC Training Academy</title><link rel="stylesheet" href="academy.css"></head>
+<body>
+<header class="top"><div class="shell top-inner"><a class="brand" href="index.html"><span>3LSC</span> Baller UniverseCity</a><nav aria-label="Academy navigation"><a href="index.html#videos">Video library</a><a href="#training">Training</a><a href="#progress">Progress</a></nav></div></header>
+<main class="shell">
+<section class="intro"><div><p class="eyebrow">Measure. Manage. Achieve Excellence.</p><h1>Training <em>Academy.</em></h1><p>Learn the read. Practice the skill. Measure what improved.</p></div><div class="court" aria-hidden="true"><span class="arc"></span><span class="key"></span><span class="mid"></span><span class="ball"></span></div></section>
+<section class="summary" aria-label="Session overview"><article><span>Curriculum</span><strong>6 lessons</strong><small>18 level-based drills</small></article><article><span>Knowledge checks</span><strong id="quizCount">0 / 6</strong><small>Lessons attempted this session</small></article><article><span>Drill comparisons</span><strong id="drillCount">0 / 18</strong><small>Baseline and reassessment saved</small></article></section>
+<div id="training" class="layout">
+<aside class="sidebar panel"><h2>Course catalog</h2><p class="muted">Choose a lesson.</p><div id="moduleList" class="module-list"></div></aside>
+<div class="lesson-stack">
+<section class="panel lesson"><div class="lesson-heading"><div><p class="eyebrow" id="moduleCode"></p><h2 id="moduleTitle"></h2><p id="moduleSummary"></p></div><div class="duration" id="duration"></div></div><div id="watch" class="watch"></div></section>
+<section class="panel"><h2>On-court practice</h2><div id="levelList" class="level-list" aria-label="Select development level"></div><div class="drill" id="drill"></div>
+<form id="scoreForm"><h3>Record a practice comparison</h3><p class="muted" id="metricLabel"></p><div class="inputs"><label>Baseline<input id="baseline" type="number" min="0" step="1" required></label><label>Reassessment<input id="retest" type="number" min="0" step="1" required></label></div><div class="actions"><button type="submit">Save comparison</button><span role="status" id="scoreStatus"></span></div></form></section>
+<section class="panel"><h2>Knowledge check</h2><form id="quizForm"><div id="quizQuestions"></div><div class="actions"><button type="submit">Check answers</button><span id="quizStatus" role="status"></span></div><div id="quizFeedback" aria-live="polite"></div></form></section>
+</div></div>
+<section id="progress" class="panel progress"><div class="section-head"><div><h2>Player development dashboard</h2><p class="muted">Raw, like-for-like practice measures. No proprietary rankings or composite score.</p></div><div class="actions"><button class="secondary" type="button" id="demo">Load example data</button><button class="secondary" type="button" id="clear">Clear session</button></div></div>
+<div id="exampleNotice" class="notice" hidden>Example dataset — fictional practice measurements, not actual athlete results. Editing a comparison replaces that example.</div>
+<div id="comparisonList" class="comparison-list"></div><p id="emptyProgress" class="empty">Save your first baseline and reassessment above to see the comparison here.</p></section>
+<footer><strong>3LSC Systems · Basketball University</strong><p>Educational preview. No accounts, payments, player names, uploads, analytics tracking, or permanent score storage. This training log resets when the page reloads. Video references remain on their original platforms.</p></footer>
+</main><script type="module" src="academy.mjs"></script></body></html>
