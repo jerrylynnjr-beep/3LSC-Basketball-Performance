@@ -1,0 +1,59 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; connect-src https://pjpsgplyreyqtjgfplmq.supabase.co; base-uri 'none'; form-action 'none'"><title>3LSC | Adult pilot portal</title><style>*{box-sizing:border-box}body{background:#090b10;color:white;font:16px/1.6 system-ui;margin:0}header,main{max-width:1020px;margin:auto;padding:24px}a,b{color:#ffc328}h1{font-size:clamp(30px,5vw,52px);line-height:1.1}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(245px,1fr));gap:16px}article,form{background:#171b24;border:1px solid #353a44;border-radius:14px;padding:20px;margin-bottom:16px}label{display:block;margin-top:10px}input,select{width:100%;padding:12px;background:#090b10;color:white;border:1px solid #747982;border-radius:8px;font:inherit}button{margin:12px 8px 0 0;padding:11px 16px;border:0;background:#ffc328;color:#111;border-radius:8px;font:bold 16px system-ui;cursor:pointer}button:disabled{opacity:.5}p{color:#d2d5db}.muted{color:#aeb5c3} [hidden]{display:none!important}:focus-visible{outline:3px solid white;outline-offset:3px}ul{padding-left:22px}li{margin:10px 0}</style></head><body><header><a href="/">3LSC Baller UniverseCity</a></header><main><h1>Player &amp; Coach Portal</h1><p>Adult-only, invited pilot accounts. Read-only access to enrolled player progress. Do not enter minor or real player information during preview testing.</p><form id="login"><h2>Existing pilot account</h2><label for="email">Email</label><input id="email" type="email" autocomplete="username" required><label for="password">Password</label><input id="password" type="password" autocomplete="current-password" required><button id="signin">Sign in</button><p class="muted">No public registration, data entry or uploads are enabled. Use an existing fictional adult pilot account only.</p></form><p id="status" role="status" aria-live="polite">Not signed in.</p><section id="private" hidden><button type="button" id="logout">Sign out</button><article><h2>Authorized player</h2><label for="players">Select player</label><select id="players"></select><p id="identity"></p></article><div class="grid"><article><h2>Performance history</h2><ul id="results"></ul></article><article><h2>Development plans</h2><ul id="plans"></ul></article></div></section><article><h2>Try the anonymous dashboard</h2><p>Practice with fictional results without signing in.</p><a href="/#dashboard">Open demo dashboard</a></article></main><script>
+const API="https://pjpsgplyreyqtjgfplmq.supabase.co", PUBLIC_KEY="sb_publishable_b73n1Glt6x_YzQxdVhKplQ_JzEBZlro";
+const $=id=>document.getElementById(id);
+const validId=x=>typeof x==='string'&&/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(x);
+let token=null,expiresTimer=null,profiles=[],generation=0,selectionGeneration=0;
+function clearSession(){generation++;selectionGeneration++;token=null;profiles=[];clearTimeout(expiresTimer);$('private').hidden=true;$('login').hidden=false;$('signin').disabled=false;$('login').reset();$('players').replaceChildren();$('results').replaceChildren();$('plans').replaceChildren();$('identity').textContent='';}
+async function call(path,{method='GET',body,access=token}={}){
+ const headers={apikey:PUBLIC_KEY,Accept:'application/json'};
+ if(access)headers.Authorization='Bearer '+access;
+ if(body)headers['Content-Type']='application/json';
+ const res=await fetch(API+path,{method,headers,body:body?JSON.stringify(body):undefined,cache:'no-store',referrerPolicy:'no-referrer'});
+ if(!res.ok)throw Error('Request not authorized or unavailable');
+ return res.status===204?null:res.json();
+}
+const read=(table,params)=>call('/rest/v1/'+table+'?'+new URLSearchParams(params));
+const eligible=p=>p.enrolled===true&&p.age_group==='18+'&&!!p.consent_verified_at&&!!p.consent_version&&validId(p.id);
+const li=(parent,text)=>{const n=document.createElement('li');n.textContent=text;parent.appendChild(n)};
+function showList(parent,rows,format){parent.replaceChildren();if(!rows.length)li(parent,'No records yet.');else rows.forEach(r=>li(parent,format(r)));}
+async function loadPlayer(id){
+ const start=generation, selection=++selectionGeneration;
+ $('results').replaceChildren();$('plans').replaceChildren();$('identity').textContent='';
+ if(!profiles.some(p=>p.id===id))return;
+ $('status').textContent='Loading authorized records…';
+ try{
+ const profile=profiles.find(p=>p.id===id);
+ const [results,plans]=await Promise.all([read('performance_results',{select:'level,assessment_type,metric,measured_value,unit,recorded_at',player_id:'eq.'+id,order:'recorded_at.desc',limit:'50'}),read('development_plans',{select:'goal,due_date,created_at',player_id:'eq.'+id,order:'created_at.desc',limit:'50'})]);
+ if(generation!==start||selectionGeneration!==selection)return;
+ $('identity').textContent=profile.display_name+' · '+profile.position+' · enrolled adult';
+ showList($('results'),results,r=>'L'+r.level+' · '+r.metric+' · '+r.measured_value+' '+r.unit+' · '+r.assessment_type+' · '+String(r.recorded_at).slice(0,10));
+ showList($('plans'),plans,r=>r.goal+(r.due_date?' · Due '+r.due_date:''));
+ $('status').textContent='Read-only pilot view. No changes or uploads available.';
+ }catch(e){if(generation===start&&selectionGeneration===selection){clearSession();$('status').textContent='Access unavailable. Sign in again.';}}
+}
+$('login').addEventListener('submit',async ev=>{
+ ev.preventDefault();const start=++generation;$('signin').disabled=true;$('status').textContent='Checking account…';
+ const email=$('email').value,password=$('password').value;$('password').value='';
+ try{
+ const session=await call('/auth/v1/token?grant_type=password',{method:'POST',body:{email,password},access:null});
+ if(generation!==start)return;
+ if(!session?.access_token||!Number.isFinite(session.expires_in)||session.expires_in<=0)throw Error();
+ token=session.access_token;expiresTimer=setTimeout(()=>{clearSession();$('status').textContent='Session expired. Sign in again.'},Math.min(session.expires_in*1000,2147483000));
+ const user=await call('/auth/v1/user');
+ if(generation!==start)return;
+ if(!validId(user?.id)||user.is_anonymous===true)throw Error();
+ const [own,assigned]=await Promise.all([read('player_profiles',{select:'id,display_name,position,age_group,enrolled,consent_verified_at,consent_version',id:'eq.'+user.id,limit:'1'}),read('coach_assignments',{select:'player_id',coach_id:'eq.'+user.id,limit:'100'})]);
+ if(generation!==start)return;
+ const ids=[...new Set(assigned.map(a=>a.player_id).filter(validId))];
+ const assignedProfiles=ids.length?await read('player_profiles',{select:'id,display_name,position,age_group,enrolled,consent_verified_at,consent_version',id:'in.('+ids.join(',')+')',limit:'100'}):[];
+ if(generation!==start)return;
+ profiles=[...new Map([...own,...assignedProfiles].filter(eligible).map(p=>[p.id,p])).values()];
+ if(!profiles.length){clearSession();$('status').textContent='No eligible adult pilot enrollment found. Contact the program administrator.';return;}
+ $('players').replaceChildren();profiles.forEach(p=>{const opt=document.createElement('option');opt.value=p.id;opt.textContent=p.display_name;$('players').appendChild(opt)});
+ $('login').hidden=true;$('private').hidden=false;await loadPlayer(profiles[0].id);
+ }catch(e){if(generation===start){clearSession();$('status').textContent='Sign-in or authorization unavailable. Use an approved adult pilot account.';}}
+});
+$('players').addEventListener('change',()=>loadPlayer($('players').value));
+$('logout').addEventListener('click',async()=>{const access=token;clearSession();$('status').textContent='Signed out on this device.';try{if(access)await call('/auth/v1/logout?scope=local',{method:'POST',access});}catch(e){$('status').textContent='Local session cleared. Server sign-out could not be confirmed.';}});
+window.addEventListener('pagehide',clearSession);
+</script></body></html>
